@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đổi Link Shopee</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+padding:40px;
+}
+
+.box{
+max-width:600px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+color:#ee4d2d;
+}
+
+textarea{
+width:100%;
+height:150px;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+background:#ee4d2d;
+color:white;
+font-size:20px;
+border-radius:50px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+background:#f3f3f3;
+padding:15px;
+border-radius:10px;
+word-break:break-all;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>ĐỔI LINK SHOPEE</h1>
+
+<textarea id="linkInput"
+placeholder="Dán link Shopee vào đây"></textarea>
+
+<button onclick="convertLink()">
+CHUYỂN ĐỔI NGAY
+</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function convertLink(){
+
+const affID = "17325250445";
+
+const link =
+document.getElementById("linkInput").value;
+
+if(link == ""){
+alert("Hãy dán link");
+return;
+}
+
+const newLink =
+"https://s.shopee.vn/api/redirect?affiliate_id="
++ affID +
+"&url=" +
+encodeURIComponent(link);
+
+document.getElementById("result").innerHTML =
+newLink;
+
+}
+
+</script>
+
+</body>
+</html>
